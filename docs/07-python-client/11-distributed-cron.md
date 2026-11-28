@@ -74,7 +74,7 @@ execution = await client.start_workflow(
 )
 ```
 
-The policy is set when the cron workflow starts, and the server passes it on to every later run, including retries. `signal_with_start_workflow` accepts the same option. It needs Python client v0.2.0 or later and server v1.3.3 or later.
+The policy is set when the cron workflow starts, and the server passes it on to every run it starts after that, on the schedule or as a retry. `signal_with_start_workflow` accepts the same option. It needs Python client v0.2.0 or later and server v1.3.3 or later.
 
 ## Passing state between runs
 

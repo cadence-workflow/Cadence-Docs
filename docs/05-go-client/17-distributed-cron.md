@@ -111,7 +111,7 @@ cadence --domain samples-domain workflow start --tl inventory-tasklist --wt main
 
 Keep the following in mind:
 
-* The policy is set when the cron :workflow: starts. The server passes it on to every later run, including retries.
+* The policy is set when the cron :workflow: starts. The server passes it on to every run it starts after that, on the schedule or as a retry. A run that :workflow: code starts with [Continue-As-New](/docs/go-client/continue-as-new) does not inherit it and uses the default.
 * For a run that was retried, the next scheduled time is the first one after the last attempt started. Scheduled times that passed during earlier attempts are skipped with either policy.
 * `JitterStart` still applies. With `CronOverlapPolicyBufferone`, the late run starts at a random point up to `JitterStart` after the previous run closes.
 * `SignalWithStartWorkflow` accepts the same option. `ChildWorkflowOptions` has no `CronOverlapPolicy` field, so cron child :workflow:workflows: use the default.
