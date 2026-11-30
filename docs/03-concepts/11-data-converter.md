@@ -197,6 +197,8 @@ class CompressedJsonDataConverter:
             raise ValueError(
                 f"decompressed payload exceeds {self._max_decompressed_bytes} bytes"
             )
+        if not decompressor.eof:
+            raise ValueError("incomplete gzip payload")
         return self._delegate.from_data(Payload(data=data), type_hints)
 ```
 
