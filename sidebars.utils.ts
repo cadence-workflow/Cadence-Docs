@@ -21,8 +21,20 @@ function collectDocIds(items: readonly SidebarItem[]): string[] {
       if (item.id) {
         ids.push(item.id);
       }
-    } else if (item.type === 'category' && item.items) {
-      ids.push(...collectDocIds(item.items));
+    } else if (item.type === 'category') {
+      if (
+        item.link &&
+        typeof item.link === 'object' &&
+        'type' in item.link &&
+        'id' in item.link &&
+        item.link.type === 'doc' &&
+        typeof item.link.id === 'string'
+      ) {
+        ids.push(item.link.id);
+      }
+      if (item.items) {
+        ids.push(...collectDocIds(item.items));
+      }
     }
   }
   return ids;
@@ -79,7 +91,14 @@ function withCategoryLinks(
 
     const indexId = `${dir}/index`;
     if (docIds.includes(indexId)) {
-      return {...next, link: {type: 'doc', id: indexId}};
+      // Drop the index doc from `items` so pagination doesn't see it twice and point "Next" to itself.
+      return {
+        ...next,
+        items: nestedItems.filter(
+          (child) => !(child.type === 'doc' && child.id === indexId),
+        ),
+        link: {type: 'doc', id: indexId},
+      };
     }
 
     const slug = `/${dir}`;
@@ -91,7 +110,14 @@ function withCategoryLinks(
       (child) => child.type === 'category',
     );
     if (!hasNestedCategory && docIds.length === 1) {
-      return {...next, link: {type: 'doc', id: docIds[0]!}};
+      const onlyId = docIds[0]!;
+      return {
+        ...next,
+        items: nestedItems.filter(
+          (child) => !(child.type === 'doc' && child.id === onlyId),
+        ),
+        link: {type: 'doc', id: onlyId},
+      };
     }
 
     return {
