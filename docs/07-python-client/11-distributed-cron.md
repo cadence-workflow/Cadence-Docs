@@ -74,7 +74,7 @@ execution = await client.start_workflow(
 )
 ```
 
-The policy is set when the cron workflow starts, and the server passes it on to every run it starts after that, on the schedule or as a retry. `signal_with_start_workflow` accepts the same option. It needs Python client v0.2.0 or later and server v1.3.3 or later.
+The policy is set when the cron workflow starts, and the server passes it on to every run it starts after that, on the schedule or as a retry. A run started with [Continue-As-New](/docs/python-client/continue-as-new) does not inherit it and uses the default. For a retried run, the next fire time is counted from the start of its last attempt, so fire times that passed during earlier attempts are skipped with either policy. `jitter_start` still applies. With `CRON_OVERLAP_POLICY_BUFFER_ONE`, the late run starts at a random point up to `jitter_start` after the previous run closes. `signal_with_start_workflow` accepts the same option. The policy needs Python client v0.2.0 or later and server v1.3.3 or later.
 
 ## Passing state between runs
 

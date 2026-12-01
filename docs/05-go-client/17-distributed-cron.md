@@ -81,7 +81,7 @@ The `CronOverlapPolicy` field of `StartWorkflowOptions` decides what the server 
 | Policy | What happens when a run closes after its next scheduled time |
 |--------|----------------------------------------------------------------|
 | `shared.CronOverlapPolicySkipped` | The scheduled times that passed while the run was open are skipped. The next run starts at the first scheduled time after the run closes. This is the default. |
-| `shared.CronOverlapPolicyBufferone` | The next run starts as soon as the run closes. The server starts only one late run, however many scheduled times passed. |
+| `shared.CronOverlapPolicyBufferone` | The next run starts as soon as the run closes (note the lowercase `o` in `Bufferone`). The server starts only one late run, however many scheduled times passed. |
 
 For example, take the cron schedule `*/5 * * * *` and a run that starts at 10:00 and closes at 10:08. With `CronOverlapPolicySkipped`, the 10:05 run is skipped and the next run starts at 10:10. With `CronOverlapPolicyBufferone`, the next run starts at 10:08, and the run after that is due at 10:10. If the 10:08 run is still open at 10:10, the next run starts as soon as it closes. If the first run instead closed at 10:17, `CronOverlapPolicyBufferone` would still start just one run at 10:17 and then continue at 10:20.
 
