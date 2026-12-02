@@ -15,7 +15,17 @@ The server uses one pipeline for every official release. Maintainers publish the
 
 ## Support window
 
-The project supports official releases from the last two years. Support covers security fixes, other bug fixes, user support, and other maintenance for those releases. Maintainers state this timeline in the release notes for each official release.
+The project supports releases from the last two years in these repositories:
+
+- [cadence](https://github.com/cadence-workflow/cadence)
+- [cadence-go-client](https://github.com/cadence-workflow/cadence-go-client)
+- [cadence-java-client](https://github.com/cadence-workflow/cadence-java-client)
+- [starlark-worker](https://github.com/cadence-workflow/starlark-worker)
+- [cadence-python-client](https://github.com/cadence-workflow/cadence-python-client)
+- [cadence-web](https://github.com/cadence-workflow/cadence-web)
+- [shard-manager](https://github.com/cadence-workflow/shard-manager)
+
+Support covers security fixes, other bug fixes, user support, and other maintenance for those releases. The [security policy](https://github.com/cadence-workflow/cadence/security/policy) states the two-year window. From the next official release, maintainers include this timeline in the release notes for each of these repositories.
 
 Security fixes in that window are backported. See [Security hygiene](/docs/tech-review/day-0-planning/security/security-hygiene).
 
