@@ -237,3 +237,11 @@ zawadzkidiana:
   socials:
     linkedin: https://www.linkedin.com/in/diana-zawadzki-9b3607202/
     github: zawadzkidiana
+
+shuaybkassim:
+  name: Shuayb Kassim
+  title: Software Engineer Intern @ Uber
+  image_url: /img/authors/shuayb-kassim.jpg
+  page: true
+  socials:
+    github: Skassim-206
