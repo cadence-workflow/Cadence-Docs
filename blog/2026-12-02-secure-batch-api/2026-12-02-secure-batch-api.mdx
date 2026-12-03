@@ -140,7 +140,7 @@ Try it yourself. Choose which domains the caller can use, which domain the batch
 Starting the batch workflow in `cadence-batcher` directly is still possible, and the `cadence workflow batch` commands still exist. Until access to that domain is restricted, the new check is something the tools use, not a barrier.
 :::
 
-The check only happens when a batch starts. This change does not narrow what the batch workers can reach once it is running.
+The check runs on each BatchAPI call, including the start. Once a batch is running, this change does not narrow what the batch workers can reach.
 
 ## What's next
 

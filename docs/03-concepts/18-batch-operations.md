@@ -53,7 +53,7 @@ Every batch has an ID that is unique within its domain. You can choose it, or le
 | State | Meaning |
 | --- | --- |
 | `Running` | The batch is still applying the operation. |
-| `Completed` | The batch finished going through the matching workflows. Some workflows can still have failed; check `errorCount`. |
+| `Completed` | The batch finished going through the matching workflows. Some workflows can still have failed. `describe` shows `errorCount` while the batch runs. |
 | `Failed` | The batch itself failed or timed out. |
 | `Stopped` | The batch was stopped before it finished. |
 
@@ -75,7 +75,7 @@ Every batch has an ID that is unique within its domain. You can choose it, or le
 
 Each BatchAPI request names the domain it acts on, and the frontend authorizes it against that domain like any other domain API. All five calls need write access to the target domain. The caller does not need access to `cadence-batcher`.
 
-The check runs when a call is made. It does not limit what the batch workflow can reach once it is running.
+The check runs on each BatchAPI call, including the start. Once a batch is running, it does not limit what the batch workflow can reach.
 
 :::note
 The older `cadence workflow batch` commands start the batch workflow in `cadence-batcher` directly, so they are checked against `cadence-batcher`, not the target domain. They still work. Restrict access to `cadence-batcher` if you want every batch to go through the domain check.
