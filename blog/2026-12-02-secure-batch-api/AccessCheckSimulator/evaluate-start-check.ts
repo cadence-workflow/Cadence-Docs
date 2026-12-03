@@ -9,6 +9,7 @@ export type StartCheckInput = {
 export type StartCheckResult = {
   checkedDomain: string;
   callerHasAccess: boolean;
+  checkedDomainHasPolicy: boolean;
   allowed: boolean;
   explanation: string;
 };
@@ -29,6 +30,7 @@ export function evaluateStartCheck({
     return {
       checkedDomain: BATCHER_DOMAIN,
       callerHasAccess: true,
+      checkedDomainHasPolicy: false,
       allowed: true,
       explanation: callerHasTargetAccess
         ? `The check saw ${BATCHER_DOMAIN}, which has no access policy here. The caller does have access to ${targetDomain}, but the check never verified it.`
@@ -39,6 +41,7 @@ export function evaluateStartCheck({
   return {
     checkedDomain: targetDomain,
     callerHasAccess: callerHasTargetAccess,
+    checkedDomainHasPolicy: true,
     allowed: callerHasTargetAccess,
     explanation: callerHasTargetAccess
       ? `The check saw ${targetDomain} and the caller has access to it, so the batch starts.`

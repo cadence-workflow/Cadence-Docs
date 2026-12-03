@@ -94,15 +94,25 @@ export default function AccessCheckSimulator() {
         aria-live="polite"
       >
         <div className={styles.verdict}>
-          {result.allowed ? "Allowed" : "Denied"}
+          {!result.allowed
+            ? "Denied"
+            : result.checkedDomainHasPolicy
+              ? "Allowed"
+              : "Allowed (never checked against the target domain)"}
         </div>
         <div className={styles.facts}>
           <span>
             Access check sees: <code>{result.checkedDomain}</code>
           </span>
-          <span>
-            Caller has access to it: <strong>{result.callerHasAccess ? "yes" : "no"}</strong>
-          </span>
+          {result.checkedDomainHasPolicy ? (
+            <span>
+              Caller has access to it: <strong>{result.callerHasAccess ? "yes" : "no"}</strong>
+            </span>
+          ) : (
+            <span>
+              Access policy on it: <strong>none, so it is open</strong>
+            </span>
+          )}
         </div>
         <p className={styles.explanation}>{result.explanation}</p>
       </div>

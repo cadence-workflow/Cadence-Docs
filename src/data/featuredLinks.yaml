@@ -11,6 +11,13 @@
 
 #
 
+- ctaId: whats-new-secure-batch-operations
+  title: Securing Batch Operations
+  description: Batch operations are now checked against the domain they run on. Learn how the BatchAPI works and how to start, list, describe, update and stop a batch from the CLI.
+  href: /blog/2026/12/02/2026-12-02-secure-batch-api/secure-batch-api
+  tag: Blog
+  cta: Read post
+
 - ctaId: whats-new-kubecon-na-2026
   title: "Cadence at KubeCon + CloudNativeCon North America 2026"
   shortTitle: Cadence at KubeCon
