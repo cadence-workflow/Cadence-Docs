@@ -71,7 +71,7 @@ func ReportWorkflow(ctx workflow.Context, reportID string) error {
 }
 ```
 
-The run that Continue-As-New starts still begins immediately. After it closes, the server starts the following runs on the schedule passed to `WithCronSchedule`. Continue-As-New does not carry over `JitterStart` or `CronOverlapPolicy` from the start options either, so these runs have no jitter and use the default overlap policy. `NewContinueAsNewError` panics if the cron spec is invalid.
+The run that Continue-As-New starts still begins immediately. After it closes, the server starts the following runs on the schedule passed to `WithCronSchedule`. Continue-As-New does not carry over `JitterStart` or [`CronOverlapPolicy`](/docs/go-client/distributed-cron#cron-overlap-policy) from the start options either, so these runs have no jitter and use the default overlap policy. `NewContinueAsNewError` panics if the cron spec is invalid.
 
 A cron :workflow: that only needs to run on its schedule does not need Continue-As-New. Return from each run and let the server start the next one, as described in [Distributed CRON](/docs/go-client/distributed-cron).
 
