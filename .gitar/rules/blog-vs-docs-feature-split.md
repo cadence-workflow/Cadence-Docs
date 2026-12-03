@@ -94,14 +94,19 @@ a link points at a counterpart file:
 - **Docs:** Use the page's `permalink` frontmatter value. Example: file
   `docs/03-concepts/16-schedules.md` with `permalink: /docs/concepts/schedules`
   is linked as `/docs/concepts/schedules`, not as the `.md` path.
-- **Blog (flat):** `/blog/<YYYY>/<MM>/<DD>/<slug>`, where the date comes from the
-  filename prefix (or `date:` frontmatter) and `<slug>` is the filename with the
-  date prefix and extension removed. Example:
-  `blog/2026-06-23-cadence-schedules.md` → `/blog/2026/06/23/cadence-schedules`.
-- **Blog (folder-based):** Keep the dated folder name as-is; strip only the
-  trailing filename's date prefix. Example:
-  `blog/2026-06-17-encrypt-cadence-history/2026-06-17-encrypt-cadence-history.mdx`
-  → `/blog/2026/06/17/2026-06-17-encrypt-cadence-history/encrypt-cadence-history`.
+- **Blog (dated path):** If the file path contains a `YYYY-MM-DD-` prefix, the
+  URL is `/blog/<YYYY>/<MM>/<DD>/<rest>`, where `<rest>` is everything after
+  that date prefix with the extension (and trailing `/index`) removed. `date:`
+  frontmatter does **not** affect the URL. Examples:
+  - `blog/2026-06-23-cadence-schedules.md` → `/blog/2026/06/23/cadence-schedules`
+  - `blog/2026-06-17-encrypt-cadence-history/2026-06-17-encrypt-cadence-history.mdx`
+    → `/blog/2026/06/17/2026-06-17-encrypt-cadence-history/encrypt-cadence-history`
+- **Blog (undated path):** If there is no `YYYY-MM-DD-` prefix in the path, the
+  URL is `/blog/<relative path without extension>`. Example:
+  `blog/zonal-isolation-v1/zonal-isolation-v1.md` →
+  `/blog/zonal-isolation-v1/zonal-isolation-v1` even when `date:` frontmatter is
+  set.
+- A `slug:` frontmatter value overrides both blog URL rules above.
 
 A correct site URL that resolves to the counterpart file counts as a cross-link.
 Do not report `Missing cross-link` merely because the href is a site URL rather
@@ -228,8 +233,8 @@ examples):
 > `blog/2026-01-01-example-feature.md`
 >
 > **Missing docs counterpart:** This post introduces Example Feature as a
-> product feature but does not link a docs page that covers what it is and how
-> to use it. Add or link a page under `docs/` for definition and usage, and keep
+> product feature, but no docs page in this repository covers what it is and
+> how to use it. Add a page under `docs/` for definition and usage, and keep
 > this post focused on why and the story. How it works may stay in either place.
 > This is optional and does not block merging.
 
@@ -266,6 +271,9 @@ examples):
   require a specific internal site URL.
 - Do not report `Missing cross-link` when the href is a correct site URL that
   maps to the counterpart file via `permalink` or the blog URL rules above.
+- Do not derive a dated `/blog/YYYY/MM/DD/...` URL from `date:` frontmatter
+  alone. Only a `YYYY-MM-DD-` prefix in the file path (or an overriding
+  `slug:`) controls the blog URL.
 - Do not require editing an untouched counterpart page in this PR solely to add
   a backlink; that is an optional soft reminder only.
 - Do not emit `Missing docs counterpart` or `Consider a blog highlight` when a
