@@ -47,7 +47,9 @@ For :workflow:workflows: with CronSchedule:
   completed. By default, if the next schedule is due while a :workflow: is running (or retrying),
   then it will skip that schedule. To start one late run when a run overruns its
   schedule, set a [cron overlap policy](#cron-overlap-policy).
-* Cron :workflow:workflows: will not stop until they are terminated or cancelled.
+* Cron :workflow:workflows: will not stop until they are terminated or cancelled, or
+  until a run continues as new without `workflow.WithCronSchedule`. See
+  [Continue as new from a cron workflow](/docs/go-client/continue-as-new#continue-as-new-from-a-cron-workflow).
 
 Cadence supports the standard cron spec:
 
