@@ -13,10 +13,17 @@
 
 - ctaId: whats-new-secure-batch-operations
   title: Securing Batch Operations
-  description: Batches started through the new BatchAPI are checked against the domain they change. Learn how the BatchAPI works and how to start, list, describe, update and stop a batch from the CLI.
+  description: Batches started through the new BatchAPI are checked against the domain they change. Learn why we built it and how it works.
   href: /blog/2026/12/02/2026-12-02-secure-batch-api/secure-batch-api
   tag: Blog
   cta: Read post
+
+- ctaId: whats-new-batch-operations-doc
+  title: Batch Operations
+  description: Terminate, cancel, signal, replicate or refresh every workflow that matches a query, and manage the batch with the cadence batch commands.
+  href: /docs/concepts/batch-operations
+  tag: Doc
+  cta: Learn more
 
 - ctaId: whats-new-kubecon-na-2026
   title: "Cadence at KubeCon + CloudNativeCon North America 2026"

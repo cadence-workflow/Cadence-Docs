@@ -18,7 +18,7 @@ tags:
 
 import AccessCheckSimulator from "./AccessCheckSimulator";
 
-A Cadence batch operation can terminate, cancel, signal, replicate or refresh thousands of workflows with one command. Batch operations now go through a dedicated BatchAPI, so a batch started through it is checked against the domain it changes and records who started it. This post covers why we built it, how the five calls work, and how to try the new `cadence batch` commands.
+A Cadence batch operation can terminate, cancel, signal, replicate or refresh thousands of workflows with one command. Batch operations now go through a dedicated BatchAPI, so a batch started through it is checked against the domain it changes and records who started it. This post covers why we built it and how it works.
 
 <!-- truncate -->
 
@@ -109,80 +109,16 @@ stateDiagram-v2
 
 ## Trying it
 
-The new commands live under `cadence batch`. The server has all five BatchAPI calls from `v1.4.6-prerelease05`. The `list`, `describe`, `stop` and `update` commands arrive in `v1.4.6-prerelease06`, so use that release or later to get all five commands. The commands always use gRPC, so `--address` has to point at your frontend's gRPC port. The examples below use the default local one, `localhost:7833`.
-
-**A release left a pile of stuck workflows, and you want to terminate them gently.** Start a batch at 2 operations per second:
+The new commands live under `cadence batch`, from `v1.4.6-prerelease06`. Starting a batch looks like this:
 
 ```console
-$ cadence --address localhost:7833 --domain cadence-samples batch start terminate \
+$ cadence --domain cadence-samples batch start terminate \
     --query "WorkflowType = 'order-workflow' AND CloseTime = missing" \
     --reason "cleanup after release" \
-    --batch_id release-cleanup \
-    --rps 2 --yes
-This batch operation will be operating on 197 workflows.
-{
-  "batchID": "release-cleanup",
-  "msg": "batch operation is started"
-}
+    --batch_id release-cleanup
 ```
 
-The CLI prints how many workflows match the query. Without `--yes` it asks you to confirm first.
-
-:::tip[Safe to retry]
-Because you chose `--batch_id`, running the same command again does not start a second batch. If a network error hides the response, repeat the command.
-:::
-
-**Someone asks what is running right now.** List the running batches for the domain:
-
-```console
-$ cadence --address localhost:7833 --domain cadence-samples batch list --state running
-  release-cleanup                           Running     alice
-```
-
-**You want to know how far along it is and who started it.** Describe the batch:
-
-```console
-$ cadence --address localhost:7833 --domain cadence-samples batch describe --batch_id release-cleanup
-{
-  "batchID": "release-cleanup",
-  "closeTime": null,
-  "limits": {
-    "rps": 2,
-    "concurrency": 5
-  },
-  "progress": {
-    "totalEstimate": 197
-  },
-  "reason": "cleanup after release",
-  "startTime": "2026-12-02T00:22:37.329Z",
-  "startedBy": "alice",
-  "state": "Running"
-}
-```
-
-**The batch is too slow.** Raise the rate while it runs:
-
-```console
-$ cadence --address localhost:7833 --domain cadence-samples batch update --batch_id release-cleanup --rps 20
-{
-  "batchID": "release-cleanup",
-  "msg": "batch operation is updated"
-}
-```
-
-The running batch picks up the new value shortly after, so `describe` can show the old value for a moment. Update leaves a value unchanged when you do not set it.
-
-**The query was wrong.** Stop the batch. Workflows it already terminated stay terminated:
-
-```console
-$ cadence --address localhost:7833 --domain cadence-samples batch stop --batch_id release-cleanup --reason "found a better query"
-{
-  "batchID": "release-cleanup",
-  "msg": "batch operation is stopped"
-}
-```
-
-The domain name and the user name above are examples. The commands and the output format are what the CLI prints.
+From there, `list`, `describe`, `update` and `stop` follow the batch, change its rate and stop it. For every command, flag and requirement, see the [Batch Operations](/docs/concepts/batch-operations) page.
 
 ## How access is checked
 
@@ -212,7 +148,7 @@ The check only happens when a batch starts. This change does not narrow what the
 - **Move Cadence Web over.** The Web routes for start, list, describe, stop and update are in place, and the UI is being moved onto them behind a feature flag. For the UI itself, see [Batch Actions UI](/blog/2026/07/07/2026-07-07-batch-actions-ui/batch-actions-ui).
 - **Audit logging.** The starter is already recorded on every batch. An audit trail built on it is one possible follow-up.
 
-To learn how Cadence handles identity and access in general, see [Identity & Access Management](/docs/tech-review/day-0-planning/design/iam). The existing batch commands are documented in the [CLI reference](/docs/cli).
+To learn how Cadence handles identity and access in general, see [Identity & Access Management](/docs/tech-review/day-0-planning/design/iam). The `cadence batch` commands are documented on the [Batch Operations](/docs/concepts/batch-operations) page, and the older `cadence workflow batch` commands in the [CLI reference](/docs/cli).
 
 ## Try it today
 
