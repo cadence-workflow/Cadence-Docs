@@ -13,6 +13,22 @@ Cadence publishes stable versions as GitHub Releases. The server, language SDKs,
 
 The server uses one pipeline for every official release. Maintainers publish the scope in a tracking issue, tag merged commits as prereleases, and verify those builds in Uber production clusters. They then announce in CNCF Slack that the release is coming and open the tracking issue for the following release. After that, they publish the verified commit with release notes and announce that the release is out.
 
+## Support window
+
+The project supports releases from the last two years in these repositories:
+
+- [cadence](https://github.com/cadence-workflow/cadence)
+- [cadence-go-client](https://github.com/cadence-workflow/cadence-go-client)
+- [cadence-java-client](https://github.com/cadence-workflow/cadence-java-client)
+- [starlark-worker](https://github.com/cadence-workflow/starlark-worker)
+- [cadence-python-client](https://github.com/cadence-workflow/cadence-python-client)
+- [cadence-web](https://github.com/cadence-workflow/cadence-web)
+- [shard-manager](https://github.com/cadence-workflow/shard-manager)
+
+Support covers security fixes, other bug fixes, user support, and other maintenance for those releases. The [security policy](https://github.com/cadence-workflow/cadence/security/policy) states the two-year window. From the next official release, maintainers include this timeline in the release notes for each of these repositories.
+
+Security fixes in that window are backported. See [Security hygiene](/docs/tech-review/day-0-planning/security/security-hygiene).
+
 ## Version numbers
 
 Server versions use the `vMAJOR.MINOR.PATCH` form, but the numbers are coarser than strict [semantic versioning](https://semver.org). Every official release, including one that only changes the last number, is a feature release. Prereleases are the small, incremental builds between official releases.
@@ -70,6 +86,7 @@ Pin the official release tag and the container image built for it. Prerelease ta
 
 ## Related documentation
 
+- [Security hygiene](/docs/tech-review/day-0-planning/security/security-hygiene)
 - [Deprecations and removals](/docs/tech-review/day-1-installation/rollout-upgrade-rollback/deprecations)
 - [Upgrade and rollback testing](/docs/tech-review/day-1-installation/rollout-upgrade-rollback/upgrade-rollback-testing)
 - [Infrastructure compatibility](/docs/tech-review/day-1-installation/rollout-upgrade-rollback/infrastructure-compatibility)
