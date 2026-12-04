@@ -103,6 +103,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'java-client/exception-handling' },
         { type: 'doc', id: 'java-client/continue-as-new' },
         { type: 'doc', id: 'java-client/side-effect' },
+        { type: 'doc', id: 'java-client/context-propagation' },
         { type: 'doc', id: 'java-client/testing' },
         { type: 'doc', id: 'java-client/workflow-replay-shadowing' },
         { type: 'doc', id: 'java-client/schedules' },
