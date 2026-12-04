@@ -345,6 +345,10 @@ Canceling a running :workflow_execution: will record a WorkflowExecutionCancelRe
 You can now run and manage batch jobs directly from Cadence Web, no CLI required. See [Batch Actions UI: Manage Thousands of Workflows at Once](/blog/2026/07/07/2026-07-07-batch-actions-ui/batch-actions-ui) to learn more.
 :::
 
+:::tip New: cadence batch commands
+From `v1.4.6-prerelease06`, the `cadence batch` commands start, list, describe, update and stop batches through the BatchAPI, which checks access against the domain the batch changes. See [Batch Operations](/docs/concepts/batch-operations).
+:::
+
 Batch job is based on List Workflow Query(**--query**). It supports :signal:, cancel and terminate as batch job type.
 For terminating :workflow:workflows: as batch job, it will terminate the children recursively.
 

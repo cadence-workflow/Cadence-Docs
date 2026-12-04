@@ -72,6 +72,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'concepts/open-source-workflow-engine' },
         { type: 'doc', id: 'concepts/schedules' },
         { type: 'doc', id: 'concepts/timers' },
+        { type: 'doc', id: 'concepts/batch-operations' },
       ],
     },
     {

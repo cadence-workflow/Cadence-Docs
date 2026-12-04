@@ -1,0 +1,111 @@
+/*
+ * Colors for the simulator. Light values first; the dark theme overrides them
+ * below so the allowed and denied states stay readable in both modes.
+ */
+.root {
+  --acs-border: var(--ifm-color-emphasis-300);
+  --acs-surface: var(--ifm-background-surface-color);
+  --acs-muted: var(--ifm-color-emphasis-700);
+  --acs-allowed-bg: #e9f5ee;
+  --acs-allowed-accent: #2f7d4f;
+  --acs-denied-bg: #fdecec;
+  --acs-denied-accent: #c0392b;
+
+  margin: 1.25rem 0 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--acs-border);
+  border-radius: 8px;
+  background: var(--acs-surface);
+}
+
+html[data-theme='dark'] .root {
+  --acs-allowed-bg: #16301f;
+  --acs-allowed-accent: #5fbf85;
+  --acs-denied-bg: #3a1c1c;
+  --acs-denied-accent: #f08a7e;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+  cursor: pointer;
+}
+
+.option input {
+  margin-top: 0.3rem;
+}
+
+.detail {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--acs-muted);
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--acs-allowed-accent);
+  border-radius: 4px;
+}
+
+.allowed {
+  background: var(--acs-allowed-bg);
+  border-left-color: var(--acs-allowed-accent);
+}
+
+.denied {
+  background: var(--acs-denied-bg);
+  border-left-color: var(--acs-denied-accent);
+}
+
+.verdict {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.allowed .verdict {
+  color: var(--acs-allowed-accent);
+}
+
+.denied .verdict {
+  color: var(--acs-denied-accent);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.explanation {
+  margin: 0.5rem 0 0;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--acs-muted);
+}
