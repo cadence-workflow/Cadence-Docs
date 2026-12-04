@@ -31,15 +31,30 @@ standby clusters (if any) will poll the history from active to replicate the wor
 
 However, standby clusters can also receive the requests, e.g. for starting workflows or starting activities. They know which cluster the domain is active at.
 So the requests can be routed to the active clusters. This is called `api-forwarding` in Cadence. `api-forwarding` makes it possible to have no downtime during failover.
-There are four `api-forwarding` policies: `selected-apis-forwarding`, `selected-apis-forwarding-v2`, `all-domain-apis-forwarding`, and `all-domain-apis-forwarding-v2`
-(see the [policy definitions](https://github.com/cadence-workflow/cadence/blob/c861d469a5efd3ee3460051b3ab119cb1a02f8f0/service/frontend/wrappers/clusterredirection/policy.go#L41-L79) in the server source).
-The default when no policy is configured is `noop` (no forwarding).
 
-When using `selected-apis-forwarding`, applications need to run different set of activity & workflow :worker:workers: polling on every cluster.
+Set the policy with `clusterRedirectionPolicy.policy` under `clusterGroupMetadata` in the static configuration of each cluster. The default when no policy is configured is `noop` (no forwarding). The policies differ in which APIs a standby cluster forwards to the active cluster:
+
+| Policy | APIs forwarded to the active cluster |
+|---|---|
+| `noop` | None |
+| `selected-apis-forwarding` | `StartWorkflowExecution`, `SignalWithStartWorkflowExecution`, `SignalWorkflowExecution`, `RequestCancelWorkflowExecution`, `TerminateWorkflowExecution`, and `ResetWorkflowExecution`. Since server v1.4.2, also the schedule write APIs: `CreateSchedule`, `UpdateSchedule`, `DeleteSchedule`, `PauseSchedule`, `UnpauseSchedule`, and `BackfillSchedule` |
+| `selected-apis-forwarding-v2` | The `selected-apis-forwarding` APIs, plus activity completions: `RespondActivityTaskCompleted`, `RespondActivityTaskFailed`, `RespondActivityTaskCanceled`, and their `ByID` variants. Since server v1.4.0, activity heartbeats are not forwarded |
+| `selected-apis-forwarding-v3` | The `selected-apis-forwarding-v2` APIs, plus `StartWorkflowExecutionAsync` and `SignalWithStartWorkflowExecutionAsync`. Requires server v1.4.5 or later |
+| `all-domain-apis-forwarding`, `all-domain-apis-forwarding-v2`, `all-domain-apis-forwarding-v3` | Every API for the domain, including the APIs that workflow and activity :worker:workers: poll on |
+
+`selected-apis-forwarding-v2` forwards activity completions because an activity result is often costly or impossible to reproduce, while activity workers may only be able to reach one cluster. With `selected-apis-forwarding-v3`, a standby cluster forwards async start and signal-with-start requests to the active cluster as soon as it receives them. With `selected-apis-forwarding` and `selected-apis-forwarding-v2`, the standby cluster enqueues these requests locally, and they are forwarded only when they are consumed from the queue.
+
+By default, the `all-domain-apis-forwarding` policies forward every API to the active cluster. If you also set `clusterRedirectionPolicy.allDomainApisForwardingTargetCluster`, they do so only while the :domain: is active in that cluster, which is meant to be the target of a cluster migration. While the domain is active in any other cluster, they forward only the APIs of the `selected-apis-forwarding` policy with the same version.
+
+Every policy except `noop` also forwards `QueryWorkflow`, `DescribeWorkflowExecution`, and `GetWorkflowExecutionHistory` requests that ask for strong consistency (see [Consistent Query](/docs/go-client/queries#consistent-query)).
+
+Forwarding applies only to global :domain:domains:. To turn it off for a domain without changing the policy, set the `system.enableDomainNotActiveAutoForwarding` dynamic config to `false` for that domain. It defaults to `true`. The [policy definitions](https://github.com/cadence-workflow/cadence/blob/v1.4.5/service/frontend/wrappers/clusterredirection/policy.go#L41-L206) in the server source list the forwarded APIs.
+
+When using one of the `selected-apis-forwarding` policies, applications need to run different set of activity & workflow :worker:workers: polling on every cluster.
 Cadence will only dispatch tasks on the current active cluster; :worker:workers: on the standby cluster will sit idle
 until the Global :domain:Domain: is failed over. This is recommended if XDC is being used in multiple clusters running in very remote data centers(regions), which forwarding is expensive to do.
 
-When using `all-domain-apis-forwarding`, applications only need to run activity & workflow :worker:workers: polling on one cluster. This makes it easier for the application setup. This is recommended
+When using one of the `all-domain-apis-forwarding` policies, applications only need to run activity & workflow :worker:workers: polling on one cluster. This makes it easier for the application setup. This is recommended
 when clusters are all in local or nearby datacenters.  See more details in [discussion](https://github.com/cadence-workflow/cadence/discussions/4530).
 
 ### Conflict Resolution
