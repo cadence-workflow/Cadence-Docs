@@ -1,5 +1,18 @@
 [
   {
+    "id": 468322572,
+    "tag_name": "v1.4.6-prerelease08",
+    "html_url": "https://github.com/cadence-workflow/cadence/releases/tag/v1.4.6-prerelease08",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-03T20:42:58Z",
+    "body": "## What's Changed\r\n* fix(persistence): tell operators how to upgrade an outdated schema by @cvas22 in https://github.com/cadence-workflow/cadence/pull/8763\r\n* fix(history): remove racy query state read-back in QueryWorkflow dispatch tests by @AuricX in https://github.com/cadence-workflow/cadence/pull/8696\r\n* fix(history): avoid data race when logging out-of-scope tasks in processing queue by @bhargavikvmpl-2001 in https://github.com/cadence-workflow/cadence/pull/8610\r\n* test(history): cover workflow limiter refill and cache expiry with synctest by @veerjain-1 in https://github.com/cadence-workflow/cadence/pull/8799\r\n* test(history): make the workflow ID rate limit integration test deterministic by @jakobht in https://github.com/cadence-workflow/cadence/pull/8814\r\n* test(host): poll for workflow timeout in TestWorkflowRetryPolicyTimeout_SLOW by @mvanhorn in https://github.com/cadence-workflow/cadence/pull/8609\r\n* fix(ci): keep the issue checker comment in sync while needs-info is set by @xianshujun in https://github.com/cadence-workflow/cadence/pull/8818\r\n* feat(history): handle a workflow import in progress in run conflict resolution by @fimanishi in https://github.com/cadence-workflow/cadence/pull/8792\r\n* chore: Update MAINTAINERS.md by @c-warren in https://github.com/cadence-workflow/cadence/pull/8828\r\n* fix(cli): omit _type from admin es bulk requests by default by @neil-xie in https://github.com/cadence-workflow/cadence/pull/8826\r\n\r\n## New Contributors\r\n* @cvas22 made their first contribution in https://github.com/cadence-workflow/cadence/pull/8763\r\n* @AuricX made their first contribution in https://github.com/cadence-workflow/cadence/pull/8696\r\n\r\n**Full Changelog**: https://github.com/cadence-workflow/cadence/compare/v1.4.6-prerelease07...v1.4.6-prerelease08",
+    "author": {
+      "login": "neil-xie",
+      "html_url": "https://github.com/neil-xie"
+    }
+  },
+  {
     "id": 443344446,
     "tag_name": "v1.4.6-prerelease03",
     "html_url": "https://github.com/cadence-workflow/cadence/releases/tag/v1.4.6-prerelease03",
