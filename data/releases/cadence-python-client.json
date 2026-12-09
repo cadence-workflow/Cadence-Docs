@@ -1,5 +1,18 @@
 [
   {
+    "id": 474185627,
+    "tag_name": "v0.4.2",
+    "html_url": "https://github.com/cadence-workflow/cadence-python-client/releases/tag/v0.4.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-08T18:50:42Z",
+    "body": "## What's Changed\r\n* feat(canary): add canary integration test by @shijiesheng in https://github.com/cadence-workflow/cadence-python-client/pull/181\r\n* feat(metrics): emit client-side workflow start metrics by @amitdey1987 in https://github.com/cadence-workflow/cadence-python-client/pull/184\r\n* refactor: Convert workflow from a module to a package by @natemort in https://github.com/cadence-workflow/cadence-python-client/pull/192\r\n* feat(Sticky Workflow Cache): Part 1 - Constants and new worker fields by @amitdey1987 in https://github.com/cadence-workflow/cadence-python-client/pull/190\r\n* feat(poller): back off between failed polls by @AndreasHolt in https://github.com/cadence-workflow/cadence-python-client/pull/194\r\n* feat(update): Update IDL  by @abhishekj720 in https://github.com/cadence-workflow/cadence-python-client/pull/189\r\n* feat(schedule): validate required fields and default decision timeout on create by @abhishekj720 in https://github.com/cadence-workflow/cadence-python-client/pull/177\r\n* feat: Add Workflow Interceptors by @natemort in https://github.com/cadence-workflow/cadence-python-client/pull/193\r\n* fix(openai): serialize output schema activity input by @zawadzkidiana in https://github.com/cadence-workflow/cadence-python-client/pull/198\r\n* feat(Sticky Workflow Cache): Part 2 - LRU sticky workflow cache (library only) by @amitdey1987 in https://github.com/cadence-workflow/cadence-python-client/pull/195\r\n* feat(schedule): make update_schedule diff-based by @abhishekj720 in https://github.com/cadence-workflow/cadence-python-client/pull/178\r\n* feat: Consistently Handle FatalDecisionError by @natemort in https://github.com/cadence-workflow/cadence-python-client/pull/200\r\n* test: Run integration tests against SQLite by @natemort in https://github.com/cadence-workflow/cadence-python-client/pull/202\r\n* feat: Expose Visibility Stub by @natemort in https://github.com/cadence-workflow/cadence-python-client/pull/201\r\n* feat(metrics): emit workflow nondeterminism error metric by @NopeCharon in https://github.com/cadence-workflow/cadence-python-client/pull/203\r\n* feat: Support Jitter on RetryPolicies by @joannalauu in https://github.com/cadence-workflow/cadence-python-client/pull/205\r\n\r\n## New Contributors\r\n* @amitdey1987 made their first contribution in https://github.com/cadence-workflow/cadence-python-client/pull/184\r\n* @AndreasHolt made their first contribution in https://github.com/cadence-workflow/cadence-python-client/pull/194\r\n* @NopeCharon made their first contribution in https://github.com/cadence-workflow/cadence-python-client/pull/203\r\n* @joannalauu made their first contribution in https://github.com/cadence-workflow/cadence-python-client/pull/205\r\n\r\n**Full Changelog**: https://github.com/cadence-workflow/cadence-python-client/compare/v0.4.1...v0.4.2",
+    "author": {
+      "login": "shijiesheng",
+      "html_url": "https://github.com/shijiesheng"
+    }
+  },
+  {
     "id": 400321502,
     "tag_name": "v0.4.1",
     "html_url": "https://github.com/cadence-workflow/cadence-python-client/releases/tag/v0.4.1",
