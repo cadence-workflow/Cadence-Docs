@@ -245,3 +245,13 @@ shuaybkassim:
   page: true
   socials:
     github: Skassim-206
+
+vladimir-gavrilenko:
+  name: Vladimir Gavrilenko
+  title: Senior Software Engineer @ Uber
+  url: https://www.linkedin.com/in/vladimir-gavrilenko/
+  image_url: https://github.com/vladimir-gavrilenko.png
+  page: true
+  socials:
+    linkedin: https://www.linkedin.com/in/vladimir-gavrilenko/
+    github: vladimir-gavrilenko
