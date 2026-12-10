@@ -11,6 +11,13 @@
 
 #
 
+- ctaId: whats-new-queue-cache
+  title: Reducing Database Reads with a Queue Cache
+  description: History queues now cache new timer and transfer tasks in memory. Across our production clusters this removed ~50% of Cassandra reads.
+  href: /blog/2026/12/11/reducing-database-reads-with-a-queue-cache
+  tag: Blog
+  cta: Read post
+
 - ctaId: whats-new-secure-batch-operations
   title: Securing Batch Operations
   description: Batches started through the new BatchAPI are checked against the domain they change. Learn why we built it and how it works.

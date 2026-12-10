@@ -1,4 +1,5 @@
 ---
+layout: default
 id: domain-isolation
 title: Domain Isolation Configuration
 sidebar_label: Domain Isolation
@@ -36,14 +37,14 @@ History Queue V2 provides domain-level isolation through virtual queues and prev
 * `history.enableTransferQueueV2`
   - **Description**: Enables History Queue V2 for the transfer queue
   - **Type**: Bool
-  - **Default**: `false`
+  - **Default**: `true` since v1.4.5, `false` in earlier versions
   - **Requires restart**: Yes
   - **Filters**: `ShardID`
 
 * `history.enableTimerQueueV2`
   - **Description**: Enables History Queue V2 for the timer queue
   - **Type**: Bool
-  - **Default**: `false`
+  - **Default**: `true` since v1.4.5, `false` in earlier versions
   - **Requires restart**: Yes
   - **Filters**: `ShardID`
 
@@ -68,6 +69,31 @@ History Queue V2 provides domain-level isolation through virtual queues and prev
   - **Description**: Defines the pending task count threshold that triggers a virtual queue split. Must be less than `history.queueMaxPendingTaskCount`.
   - **Type**: Int
   - **Default**: `9000`
+
+#### Queue Cache
+
+Starting with v1.4.5, the timer and transfer queues keep new tasks in an in-memory cache and read them from the cache instead of the database. For how the cache works and its impact at Uber, see the [Reducing Database Reads with a Queue Cache blog post](/blog/2026/12/11/reducing-database-reads-with-a-queue-cache).
+
+**Feature Flags:**
+
+* `history.timerProcessorCachedQueueReaderMode`
+  - **Description**: Controls the timer queue cache. With `enabled`, reads are served from the cache. With `shadow`, the cache is filled, but all reads go to the database. With `disabled`, there is no cache.
+  - **Type**: String (`enabled`, `shadow`, `disabled`)
+  - **Default**: `enabled`
+  - **Requires restart**: Only to turn the cache on. The cache is created when the shard is loaded, so a change from `disabled` takes effect after a restart. A change to `disabled` takes effect without a restart.
+  - **Filters**: `ShardID`
+
+* `history.transferProcessorCachedQueueReaderMode`
+  - **Description**: Controls the transfer queue cache. The values are the same as for `history.timerProcessorCachedQueueReaderMode`.
+  - **Type**: String (`enabled`, `shadow`, `disabled`)
+  - **Default**: `enabled`
+  - **Requires restart**: Only to turn the cache on, the same as for the timer queue cache.
+  - **Filters**: `ShardID`
+
+* `history.timerProcessorMaxPollInterval`
+  - **Description**: Defines how far ahead the timer queue cache prefetches timers. The timer queue also uses it as its maximum poll interval.
+  - **Type**: Duration
+  - **Default**: `5m`
 
 ### History Task Scheduler
 
@@ -106,7 +132,7 @@ Deploy Cadence Server v1.4.1 or later to your cluster.
 
 ### 2. Enable History Queue V2
 
-Set the following dynamic configuration values and restart the `cadence-history` service:
+Starting with v1.4.5, History Queue V2 is on by default, and you can skip this step. On earlier versions, set the following dynamic configuration values and restart the `cadence-history` service:
 
 ```yaml
 history.enableTransferQueueV2:
