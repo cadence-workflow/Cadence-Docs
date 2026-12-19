@@ -1,5 +1,18 @@
 [
   {
+    "id": 477252210,
+    "tag_name": "v1.5.0-rc.4",
+    "html_url": "https://github.com/cadence-workflow/cadence-go-client/releases/tag/v1.5.0-rc.4",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-10T20:04:50Z",
+    "body": "## What's Changed\r\n* feat: report GetVersion mismatches separately from workflow panics by @afrid09 in https://github.com/cadence-workflow/cadence-go-client/pull/1554\r\n* feat(semaphore): add SemaphoreClient and semaphore mappers by @YaweiZhang-930 in https://github.com/cadence-workflow/cadence-go-client/pull/1555\r\n\r\n## New Contributors\r\n* @afrid09 made their first contribution in https://github.com/cadence-workflow/cadence-go-client/pull/1554\r\n\r\n**Full Changelog**: https://github.com/cadence-workflow/cadence-go-client/compare/v1.5.0-rc.3...v1.5.0-rc.4",
+    "author": {
+      "login": "neil-xie",
+      "html_url": "https://github.com/neil-xie"
+    }
+  },
+  {
     "id": 451985707,
     "tag_name": "v1.5.0-rc.3",
     "html_url": "https://github.com/cadence-workflow/cadence-go-client/releases/tag/v1.5.0-rc.3",

@@ -1,5 +1,31 @@
 [
   {
+    "id": 488564288,
+    "tag_name": "v1.4.6",
+    "html_url": "https://github.com/cadence-workflow/cadence/releases/tag/v1.4.6",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-18T22:47:27Z",
+    "body": "This is a security patch, patching multiple security advisories. Please see 'Security Advisories' for more details. \r\n\r\n## What's Changed\r\n* fix: backport #8849, #8856 and the NextPageToken branch check to 1.4.x by @c-warren in https://github.com/cadence-workflow/cadence/pull/8877\r\n\r\n**Full Changelog**: https://github.com/cadence-workflow/cadence/compare/v1.4.5...v1.4.6",
+    "author": {
+      "login": "c-warren",
+      "html_url": "https://github.com/c-warren"
+    }
+  },
+  {
+    "id": 487160902,
+    "tag_name": "v1.4.6-prerelease10",
+    "html_url": "https://github.com/cadence-workflow/cadence/releases/tag/v1.4.6-prerelease10",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-17T23:17:19Z",
+    "body": "## What's Changed\r\n* fix: backport #8849, #8856 and the NextPageToken branch check to 1.4.x by @c-warren in https://github.com/cadence-workflow/cadence/pull/8877\r\n\r\n**Full Changelog**: https://github.com/cadence-workflow/cadence/compare/v1.4.5...v1.4.6",
+    "author": {
+      "login": "c-warren",
+      "html_url": "https://github.com/c-warren"
+    }
+  },
+  {
     "id": 468322572,
     "tag_name": "v1.4.6-prerelease08",
     "html_url": "https://github.com/cadence-workflow/cadence/releases/tag/v1.4.6-prerelease08",
